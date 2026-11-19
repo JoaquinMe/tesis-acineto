@@ -1,1 +1,29 @@
 \chapter{Materiales y Métodos}
+
+\section{Proteoma de referencia}
+
+Se utilizó el proteoma anotado de \textit{A. baumannii} ATCC 19606 como universo de referencia para la priorización. La tabla maestra contuvo 3731 genes identificados con locus tags \texttt{FQU82\_}. Para cada gen se integraron la anotación funcional disponible, la evidencia de esencialidad, las métricas de conservación, los resultados de búsqueda de homólogos, la información metabólica y la disponibilidad de estructura.
+
+\section{Conservación pangenómica}
+
+La conservación se evaluó con Roary y CoreCruncher, herramientas complementarias para identificar grupos de genes ortólogos y estimar el genoma \textit{core} \cite{Page2015,CoreCruncher2021}. En ambos análisis se configuró una identidad mínima de 95\% y una frecuencia mínima de 99\% para la definición del conjunto \textit{core}. La concordancia entre ambas herramientas se incorporó como evidencia de conservación. \comentario{Incorporar aquí la lista final de genomas, su procedencia y las versiones de Roary y CoreCruncher.}
+
+\section{Integración de evidencia de esencialidad}
+
+La evidencia de esencialidad se recopiló de estudios realizados en las cepas ATCC 17978 y AB5075-UW, incluyendo los ensayos de Wang, Gallagher, Bai y Ward \cite{EsencialidadWang2014,EsencialidadGallagher2015,EsencialidadBai2021,EsencialidadWard2023}. Los locus tags de las cepas fuente se normalizaron a partir de sus anotaciones genómicas y se mapearon al proteoma de ATCC 19606 mediante mejores hits bidireccionales recíprocos obtenidos con DIAMOND. Cuando un par no cumplió reciprocidad estricta, se conservó como evidencia separada de mapeo relajado únicamente si alcanzó al menos 70\% de identidad y 80\% de cobertura tanto de la consulta como del sujeto. Los registros mapeados conservaron la fuente, la cepa, la condición experimental y el método de asignación; por lo tanto, la ausencia de un registro no se interpretó como evidencia de no esencialidad.
+
+\section{Selectividad frente al hospedador y la microbiota}
+
+Se evaluaron homólogos por secuencia frente a proteínas humanas y frente a un conjunto de referencia de microbiota intestinal. Para el análisis de microbiota se aplicaron umbrales mínimos de 50\% de identidad y 70\% de cobertura. Los resultados se incorporaron como indicadores de posible off-target y no como predictores directos de toxicidad o de impacto ecológico. \comentario{Especificar las bases de datos, sus versiones y el programa de búsqueda empleado para humano y microbiota.}
+
+\section{Análisis metabólico}
+
+El contexto metabólico se analizó con el modelo metabólico a escala genómica iLP844 adaptado a los locus tags \texttt{FQU82\_} de ATCC 19606 \cite{Presta2017}. Se construyó una red de reacciones mediante MetaGraphTools tras el curado de metabolitos ubicuos; el filtro estricto excluyó 37 metabolitos de alta conectividad. Las métricas de centralidad de reacciones se agregaron por gen y se integraron con la tabla maestra. \comentario{Incorporar la función objetivo, el medio y las restricciones empleados si se reportan simulaciones FBA; distinguirlas del análisis de red.}
+
+\section{Evidencia estructural}
+
+La evidencia estructural se integró a partir de estructuras asociadas al proteoma de referencia en UniProt y de modelos generados con ColabFold. La búsqueda se realizó en modo completo para cavidades estructurales. Para cada gen se registró la presencia de estructura, su procedencia y la mejor estructura disponible de acuerdo con cobertura de secuencia, tipo de estructura y, cuando correspondió, resolución experimental. \comentario{Documentar por separado la integración de modelos Boltz y el software, parámetros y umbrales que se usarán para detección de cavidades y docking.}
+
+\section{Esquema de priorización}
+
+La priorización integró evidencia funcional, evolutiva, de selectividad, metabólica y estructural. Cada capa se mantuvo como una columna trazable de la tabla maestra, de manera que el ranking final pudiera auditarse y que la contribución de cada criterio a la selección de un candidato permaneciera explícita.
